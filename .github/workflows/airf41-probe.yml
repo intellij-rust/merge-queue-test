@@ -1,0 +1,16 @@
+name: airf41-probe
+on:
+  pull_request:
+  merge_group:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ "${{ github.event_name }}" = "merge_group" ]; then
+            if [ -f probe/slow-in-queue ]; then sleep 150; fi
+            if [ -f probe/fail-in-queue ]; then exit 1; fi
+          else
+            if [ -f probe/slow-pr ]; then sleep 45; fi
+          fi
